@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101915">
+  <meta name="description" content="CHESS — play, learn, analyze and compete.">
+  <title>CHESS — Play. Learn. Compete.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="play">
+        <span class="brand-mark">♞</span><span>CHESS<span class="brand-dot">.</span><small>by ZENVIX STUDIO</small></span>
+      </a>
+      <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="play"><span>♟</span><b data-i18n="play">Play</b></button>
+        <button class="nav-item" data-page="puzzles"><span>◇</span><b data-i18n="puzzles">Puzzles</b><em>NEW</em></button>
+        <button class="nav-item" data-page="learn"><span>▤</span><b data-i18n="learn">Learn</b></button>
+        <button class="nav-item" data-page="analysis"><span>⌁</span><b data-i18n="analysis">Analysis</b></button>
+      </nav>
+      <div class="side-label second-label" data-i18n="community">COMMUNITY</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="leaderboard"><span>♜</span><b data-i18n="leaderboard">Leaderboard</b></button>
+        <button class="nav-item" data-page="profile"><span>◉</span><b data-i18n="profile">Profile</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon">✦</div>
+          <strong data-i18n="levelUp">Level up your game</strong>
+          <p data-i18n="practiceDaily">Practice daily. Improve steadily.</p>
+          <button class="text-button" data-page="learn" data-i18n="exploreLessons">Explore lessons ↗</button>
+        </div>
+        <div class="side-footer">© 2026 CHESS · ZENVIX STUDIO</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="breadcrumb"><span>CHESS</span><i>/</i><b id="pageTitle">Play</b></div>
+        <div class="top-actions">
+          <select id="languageSelect" class="language-select" aria-label="Language">
+            <option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option>
+          </select>
+          <div class="auth-area">
+            <button class="button button-quiet" id="loginOpen" data-i18n="signIn">Sign in</button>
+            <button class="button button-primary" id="signupOpen" data-i18n="createAccount">Create account</button>
+            <button class="user-chip hidden" id="userChip"><span class="avatar-mini" id="avatarMini">C</span><span id="userNameTop">Player</span><span>⌄</span></button>
+          </div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-play">
+        <div class="page-heading">
+          <div><div class="eyebrow" data-i18n="yourArena">YOUR ARENA</div><h1 data-i18n="playChess">Play chess</h1><p data-i18n="playSubtitle">Make your next move. Every game makes you stronger.</p></div>
+          <div class="online-pill"><span class="pulse"></span><span data-i18n="readyToPlay">Ready to play</span></div>
+        </div>
+        <div class="play-layout">
+          <div class="board-column">
+            <div class="opponent-bar">
+              <div class="player-ident"><div class="player-avatar bot-avatar">♟</div><div><strong id="opponentName">CHESS Engine</strong><small id="opponentMeta">Computer opponent</small></div></div>
+              <div class="clock" id="blackClock">10:00</div>
+            </div>
+            <div class="board-frame"><div class="board" id="board" aria-label="Chess board"></div></div>
+            <div class="opponent-bar bottom-player">
+              <div class="player-ident"><div class="player-avatar self-avatar" id="selfAvatar">C</div><div><strong id="selfName">Guest player</strong><small id="selfMeta">White · You</small></div></div>
+              <div class="clock active-clock" id="whiteClock">10:00</div>
+            </div>
+            <div class="board-controls">
+              <button class="control-button" id="flipBoard">⇄ <span data-i18n="flip">Flip</span></button>
+              <button class="control-button" id="undoMove">↶ <span data-i18n="undo">Undo</span></button>
+              <button class="control-button" id="newGame">＋ <span data-i18n="newGame">New game</span></button>
+              <button class="control-button" id="resignGame">⚑ <span data-i18n="resign">Resign</span></button>
+            </div>
+          </div>
+          <div class="game-panel">
+            <div class="panel-tabs"><button class="panel-tab active" data-tab="computer" data-i18n="computer">Computer</button><button class="panel-tab" data-tab="online" data-i18n="online">Online</button></div>
+            <div class="tab-content active" id="tab-computer">
+              <div class="mode-title"><span class="mode-icon">♞</span><div><strong data-i18n="playComputer">Play vs computer</strong><small data-i18n="stockfishDesc">Built-in chess engine</small></div></div>
+              <label class="field-label" data-i18n="difficulty">Difficulty</label>
+              <select id="engineLevel" class="field"><option value="5">Beginner</option><option value="9" selected>Club player</option><option value="13">Advanced</option><option value="17">Expert</option></select>
+              <label class="field-label" data-i18n="playAs">Play as</label>
+              <div class="segmented"><button class="selected" data-color="w">White</button><button data-color="b">Black</button><button data-color="random">Random</button></div>
+              <button class="button button-primary button-full" id="startComputer" data-i18n="startGame">Start game</button>
+              <div class="divider-line"></div>
+              <div class="stat-row"><span data-i18n="engineStatus">Engine status</span><b id="engineStatus">Not loaded</b></div>
+              <p class="helper" data-i18n="engineHelp">Built-in computer opponent. No account or extra setup required.</p>
+            </div>
+            <div class="tab-content" id="tab-online">
+              <div class="mode-title"><span class="mode-icon">◎</span><div><strong data-i18n="playFriend">Play a friend</strong><small data-i18n="liveFirebase">Live multiplayer via Firebase</small></div></div>
+              <button class="button button-primary button-full" id="createRoom" data-i18n="createRoom">Create private game</button>
+              <div class="room-code-box hidden" id="roomCreated"><small data-i18n="shareCode">Share this room code</small><strong id="roomCodeText">------</strong><button class="button button-quiet" id="copyRoom">Copy code</button></div>
+              <div class="or-divider"><span data-i18n="orJoin">OR JOIN A GAME</span></div>
+              <label class="field-label" data-i18n="roomCode">Room code</label>
+              <input class="field" id="roomCodeInput" maxlength="8" placeholder="e.g. A4K9Q2XZ">
+              <button class="button button-dark button-full" id="joinRoom" data-i18n="joinGame">Join game</button>
+              <div class="room-status" id="roomStatus" aria-live="polite"></div>
+              <p class="helper" data-i18n="onlineHelp">Both players must sign in. Share the room code with your friend.</p>
+            </div>
+            <div class="game-info">
+              <div class="info-head"><strong data-i18n="gameMoves">Game moves</strong><button class="icon-button small" id="copyPgn" title="Copy PGN">⧉</button></div>
+              <div class="move-list" id="moveList"><div class="empty-moves" data-i18n="movesAppear">Moves will appear here</div></div>
+              <div class="status-message" id="gameMessage">Choose a game mode to begin.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-puzzles">
+        <div class="page-heading"><div><div class="eyebrow">TACTICAL TRAINING</div><h1 data-i18n="puzzleTitle">Daily puzzles</h1><p data-i18n="puzzleSubtitle">Find the strongest move and sharpen your calculation.</p></div><div class="rating-chip">♜ <span id="puzzleScore">1200</span> <small>PUZZLE</small></div></div>
+        <div class="content-grid">
+          <div class="content-card puzzle-card"><div class="card-topline"><span class="tag">PUZZLE 01</span><span class="difficulty-tag">INTERMEDIATE</span></div><div class="puzzle-board board" id="puzzleBoard"></div><div class="puzzle-question"><h2 data-i18n="findBest">Find the best move</h2><p id="puzzleHint">White to move. Look for a forcing tactic.</p><div id="puzzleFeedback" class="feedback"></div><button class="button button-primary" id="puzzleReset" data-i18n="resetPuzzle">Reset puzzle</button></div></div>
+          <div class="content-card"><div class="card-topline"><h2 data-i18n="trainingStats">Training stats</h2><span class="subtle">TODAY</span></div><div class="big-stat" id="puzzleSolved">0 <small>/ 5</small></div><p class="muted" data-i18n="puzzlesSolved">Puzzles solved today</p><div class="progress-track"><span id="puzzleProgress" style="width:0%"></span></div><div class="tip-box"><b>✦ <span data-i18n="dailyTip">Daily tip</span></b><p data-i18n="puzzleTip">Before moving, check all checks, captures and threats. Strong moves often force a response.</p></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="page-heading"><div><div class="eyebrow">CHESS ACADEMY</div><h1 data-i18n="learnChess">Learn chess</h1><p data-i18n="learnSubtitle">Build strong fundamentals, one lesson at a time.</p></div></div>
+        <div class="lesson-grid">
+          <article class="lesson-card"><div class="lesson-art art-green">♟</div><div class="lesson-body"><span class="tag">BEGINNER · 6 LESSONS</span><h2 data-i18n="basics">Chess fundamentals</h2><p data-i18n="basicsDesc">Piece movement, check, checkmate and basic rules.</p><button class="text-button lesson-open" data-lesson="basics" data-i18n="startLearning">Start learning →</button></div></article>
+          <article class="lesson-card"><div class="lesson-art art-sand">♞</div><div class="lesson-body"><span class="tag">INTERMEDIATE · 5 LESSONS</span><h2 data-i18n="tactics">Tactics & combinations</h2><p data-i18n="tacticsDesc">Forks, pins, skewers and discovered attacks.</p><button class="text-button lesson-open" data-lesson="tactics" data-i18n="startLearning">Start learning →</button></div></article>
+          <article class="lesson-card"><div class="lesson-art art-olive">♜</div><div class="lesson-body"><span class="tag">OPENINGS · 4 LESSONS</span><h2 data-i18n="openings">Opening principles</h2><p data-i18n="openingsDesc">Control the center, develop pieces and protect your king.</p><button class="text-button lesson-open" data-lesson="openings" data-i18n="startLearning">Start learning →</button></div></article>
+        </div>
+        <div class="content-card lesson-detail hidden" id="lessonDetail"><button class="text-button" id="closeLesson">← Back to academy</button><h2 id="lessonTitle">Lesson</h2><p id="lessonText"></p><div class="lesson-points" id="lessonPoints"></div><button class="button button-primary" id="lessonComplete">Mark as completed</button></div>
+      </section>
+
+      <section class="page" id="page-analysis">
+        <div class="page-heading"><div><div class="eyebrow">ENGINE ROOM</div><h1 data-i18n="analysisTitle">Game analysis</h1><p data-i18n="analysisSubtitle">Review a position with the Stockfish chess engine.</p></div></div>
+        <div class="analysis-layout"><div class="content-card"><div class="board board-analysis" id="analysisBoard"></div><div class="analysis-controls"><button class="button button-quiet" id="analysisStart">↤</button><button class="button button-quiet" id="analysisBack">←</button><button class="button button-quiet" id="analysisForward">→</button><button class="button button-quiet" id="analysisEnd">↦</button></div><textarea class="field pgn-input" id="pgnInput" placeholder="Paste a PGN or FEN position here..."></textarea><button class="button button-primary" id="loadPgn">Load PGN / FEN</button></div><div class="content-card analysis-side"><h2 data-i18n="engineAnalysis">Engine analysis</h2><div class="eval-number" id="evalNumber">—</div><div class="eval-bar"><span id="evalBar"></span></div><div class="best-move" id="bestMove">Load a position to analyze.</div><button class="button button-dark button-full" id="runAnalysis">Analyze position</button><p class="helper" id="analysisStatus">Stockfish engine starts when analysis is requested.</p></div></div>
+      </section>
+
+      <section class="page" id="page-leaderboard">
+        <div class="page-heading"><div><div class="eyebrow">THE COMMUNITY</div><h1 data-i18n="topPlayers">Top players</h1><p data-i18n="leaderSubtitle">A community leaderboard based on registered player ratings.</p></div></div>
+        <div class="content-card"><div class="table-head"><h2 data-i18n="globalRanking">Global ranking</h2><span class="subtle">LIVE DATABASE</span></div><div class="leader-table" id="leaderTable"><div class="empty-state">Sign in and play games to appear on the leaderboard.</div></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading"><div><div class="eyebrow">PLAYER SPACE</div><h1 data-i18n="yourProfile">Your profile</h1><p data-i18n="profileSubtitle">Your chess identity and progress.</p></div></div>
+        <div class="profile-layout"><div class="content-card profile-main"><div class="profile-avatar" id="profileAvatar">C</div><h2 id="profileName">Guest player</h2><p class="muted" id="profileEmail">Sign in to save your progress</p><div class="profile-stats"><div><b id="profileRating">800</b><small>ELO RATING</small></div><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileWins">0</b><small>WINS</small></div></div><button class="button button-primary" id="profileAuthButton">Sign in / Create account</button><button class="button button-quiet hidden" id="logoutButton">Sign out</button></div><div class="content-card"><h2 data-i18n="recentGames">Recent games</h2><div id="recentGames" class="recent-games"><div class="empty-state">Your completed games will appear here.</div></div></div></div>
+      </section>
+
+      <footer class="main-footer"><span>CHESS<span class="brand-dot">.</span> by ZENVIX STUDIO</span><span>Play fair. Think deep. Keep improving.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="auth-dialog" id="authDialog">
+    <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="Close">×</button></form>
+    <div class="dialog-brand">♞ CHESS<span class="brand-dot">.</span></div>
+    <h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to continue your chess journey.</p>
+    <form id="authForm">
+      <label class="field-label">Email</label><input class="field" type="email" id="authEmail" autocomplete="email" required placeholder="you@example.com">
+      <label class="field-label">Password</label><input class="field" type="password" id="authPassword" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
+      <label class="field-label hidden" id="displayNameLabel">Display name</label><input class="field hidden" id="displayNameInput" maxlength="24" placeholder="Your chess name">
+      <button class="button button-primary button-full" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <div class="auth-switch"><span id="authSwitchText">New to CHESS?</span> <button class="text-button" id="authSwitch">Create account</button></div>
+    <div class="auth-error" id="authError" role="alert"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

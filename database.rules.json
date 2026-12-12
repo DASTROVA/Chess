@@ -1,0 +1,37 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && (data.child('meta').child('status').val() === 'waiting' || auth.uid === data.child('meta').child('hostUid').val() || auth.uid === data.child('meta').child('guestUid').val())",
+        "meta": {
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || (data.child('status').val() === 'waiting' && data.child('guestUid').val() === '' && newData.child('guestUid').val() === auth.uid && newData.child('hostUid').val() === data.child('hostUid').val()) || data.child('hostUid').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['hostUid','guestUid','hostName','status'])"
+        },
+        "state": {
+          ".write": "auth != null && (( !data.exists() && auth.uid === root.child('rooms').child($roomId).child('meta').child('hostUid').val()) || (data.child('turnUid').val() === auth.uid && (auth.uid === root.child('rooms').child($roomId).child('meta').child('hostUid').val() || auth.uid === root.child('rooms').child($roomId).child('meta').child('guestUid').val())))",
+          ".validate": "newData.hasChildren(['fen','pgn','turnUid','updatedAt']) && (newData.child('turnUid').val() === root.child('rooms').child($roomId).child('meta').child('hostUid').val() || newData.child('turnUid').val() === root.child('rooms').child($roomId).child('meta').child('guestUid').val())"
+        },
+        "resignations": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (auth.uid === root.child('rooms').child($roomId).child('meta').child('hostUid').val() || auth.uid === root.child('rooms').child($roomId).child('meta').child('guestUid').val())",
+            ".validate": "newData.hasChildren(['name','color','at'])"
+          }
+        }
+      }
+    },
+    "publicProfiles": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
